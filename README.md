@@ -25,8 +25,7 @@ let enrow = Enrow(apiKey: "your_api_key")
 
 let result = try await enrow.email.find(EmailFindParams(
     companyDomain: "apple.com",
-    firstName: "Tim",
-    lastName: "Cook"
+    fullname: "Tim Cook"
 ))
 
 print(result.email) // tcook@apple.com
@@ -37,8 +36,7 @@ print(result.email) // tcook@apple.com
 ```swift
 let search = try await enrow.email.find(EmailFindParams(
     companyDomain: "apple.com",
-    firstName: "Tim",
-    lastName: "Cook",
+    fullname: "Tim Cook",
     settings: SearchSettings(countryCode: "US")
 ))
 
@@ -47,8 +45,8 @@ let result = try await enrow.email.get("search_abc123")
 // Bulk
 let batch = try await enrow.email.findBulk(EmailFindBulkParams(
     searches: [
-        EmailFindParams(companyDomain: "apple.com", firstName: "Tim", lastName: "Cook"),
-        EmailFindParams(companyDomain: "microsoft.com", firstName: "Satya", lastName: "Nadella"),
+        EmailFindParams(companyDomain: "apple.com", fullname: "Tim Cook"),
+        EmailFindParams(companyDomain: "microsoft.com", fullname: "Satya Nadella"),
     ]
 ))
 let results = try await enrow.email.getBulk(batch.batchId)

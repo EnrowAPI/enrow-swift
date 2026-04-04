@@ -12,7 +12,7 @@ public class EmailFinder {
     }
 
     public func get(_ id: String) async throws -> EmailFindResult {
-        try await http.get(path: "/email/find/single/\(id)")
+        try await http.get(path: "/email/find/single?id=\(id)")
     }
 
     public func findBulk(_ params: EmailFindBulkParams) async throws -> EmailFindBulkResponse {
@@ -20,6 +20,6 @@ public class EmailFinder {
     }
 
     public func getBulk(_ id: String) async throws -> EmailFindBulkResult {
-        try await http.get(path: "/email/find/bulk/\(id)")
+        try await http.get(path: "/email/find/bulk?id=\(id)")
     }
 }

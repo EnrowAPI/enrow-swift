@@ -10,15 +10,13 @@ public struct Company: Codable {
 public struct EmailFindParams: Encodable {
     public var companyDomain: String?
     public var companyName: String?
-    public var firstName: String?
-    public var lastName: String?
+    public var fullname: String?
     public var settings: SearchSettings?
 
-    public init(companyDomain: String? = nil, companyName: String? = nil, firstName: String? = nil, lastName: String? = nil, settings: SearchSettings? = nil) {
+    public init(companyDomain: String? = nil, companyName: String? = nil, fullname: String? = nil, settings: SearchSettings? = nil) {
         self.companyDomain = companyDomain
         self.companyName = companyName
-        self.firstName = firstName
-        self.lastName = lastName
+        self.fullname = fullname
         self.settings = settings
     }
 }
@@ -118,11 +116,11 @@ public struct VerifySingleResult: Decodable {
 }
 
 public struct VerifyBulkParams: Encodable {
-    public var emails: [String]
+    public var verifications: [String]
     public var settings: WebhookSettings?
 
-    public init(emails: [String], settings: WebhookSettings? = nil) {
-        self.emails = emails
+    public init(verifications: [String], settings: WebhookSettings? = nil) {
+        self.verifications = verifications
         self.settings = settings
     }
 }
@@ -172,8 +170,8 @@ public struct PhoneFindResponse: Decodable {
 public struct PhoneFindResult: Decodable {
     public let id: String
     public let qualification: String
-    public let phone: String?
-    public let countryCode: String?
+    public let number: String?
+    public let country: String?
 }
 
 public struct PhoneFindBulkParams: Encodable {
@@ -202,8 +200,8 @@ public struct PhoneBulkResult: Decodable {
 public struct PhoneBulkItem: Decodable {
     public let index: Int
     public let qualification: String
-    public let phone: String?
-    public let countryCode: String?
+    public let number: String?
+    public let country: String?
 }
 
 // MARK: - Reverse Email
@@ -276,5 +274,4 @@ public struct ReverseEmailBulkItem: Decodable {
 
 public struct AccountInfo: Decodable {
     public let credits: Double
-    public let webhooks: [String]
 }
