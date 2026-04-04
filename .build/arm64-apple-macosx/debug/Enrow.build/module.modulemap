@@ -1,0 +1,4 @@
+module Enrow {
+    header "/Users/lucyfer/enrow-master/sdks/swift/.build/arm64-apple-macosx/debug/Enrow.build/Enrow-Swift.h"
+    requires objc
+}
