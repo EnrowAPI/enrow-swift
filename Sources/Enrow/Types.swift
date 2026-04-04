@@ -11,22 +11,26 @@ public struct EmailFindParams: Encodable {
     public var companyDomain: String?
     public var companyName: String?
     public var fullname: String?
+    public var custom: String?
     public var settings: SearchSettings?
 
-    public init(companyDomain: String? = nil, companyName: String? = nil, fullname: String? = nil, settings: SearchSettings? = nil) {
+    public init(companyDomain: String? = nil, companyName: String? = nil, fullname: String? = nil, custom: String? = nil, settings: SearchSettings? = nil) {
         self.companyDomain = companyDomain
         self.companyName = companyName
         self.fullname = fullname
+        self.custom = custom
         self.settings = settings
     }
 }
 
 public struct SearchSettings: Codable {
     public var countryCode: String?
+    public var retrieveGender: Bool?
     public var webhook: String?
 
-    public init(countryCode: String? = nil, webhook: String? = nil) {
+    public init(countryCode: String? = nil, retrieveGender: Bool? = nil, webhook: String? = nil) {
         self.countryCode = countryCode
+        self.retrieveGender = retrieveGender
         self.webhook = webhook
     }
 }
@@ -116,11 +120,11 @@ public struct VerifySingleResult: Decodable {
 }
 
 public struct VerifyBulkParams: Encodable {
-    public var verifications: [String]
+    public var emails: [String]
     public var settings: WebhookSettings?
 
-    public init(verifications: [String], settings: WebhookSettings? = nil) {
-        self.verifications = verifications
+    public init(emails: [String], settings: WebhookSettings? = nil) {
+        self.emails = emails
         self.settings = settings
     }
 }
@@ -274,4 +278,5 @@ public struct ReverseEmailBulkItem: Decodable {
 
 public struct AccountInfo: Decodable {
     public let credits: Double
+    public let webhooks: [String]?
 }

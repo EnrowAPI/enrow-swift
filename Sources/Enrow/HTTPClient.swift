@@ -45,7 +45,7 @@ class HTTPClient {
 
             switch httpResponse.statusCode {
             case 401: throw EnrowError.authentication(message: message)
-            case 402: throw EnrowError.insufficientBalance(message: message)
+            case 422: throw EnrowError.insufficientBalance(message: message)
             case 429: throw EnrowError.rateLimit(message: message)
             default: throw EnrowError.api(status: httpResponse.statusCode, error: error, message: message)
             }
