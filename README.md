@@ -1,5 +1,9 @@
 # Enrow Swift SDK
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/EnrowAPI/enrow-swift)](https://github.com/EnrowAPI/enrow-swift)
+[![Last commit](https://img.shields.io/github/last-commit/EnrowAPI/enrow-swift)](https://github.com/EnrowAPI/enrow-swift/commits)
+
 Find and verify professional emails, phone numbers, and contact information with the [Enrow API](https://enrow.io).
 
 ## Install
@@ -10,7 +14,7 @@ Add to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/enrow/enrow-swift", from: "1.0.0"),
+    .package(url: "https://github.com/EnrowAPI/enrow-swift", from: "1.0.0"),
 ]
 ```
 
