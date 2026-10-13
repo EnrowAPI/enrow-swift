@@ -7,7 +7,8 @@ public class AccountResource {
         self.http = http
     }
 
+    /// Credit balance and registered webhooks.
     public func info() async throws -> AccountInfo {
-        try await http.get(path: "/account/info")
+        try await http.get("/account/info")
     }
 }
